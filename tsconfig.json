@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/types/**/*.ts",
+    "src/services/**/*.d.ts",
+    "src/composables/**/*.ts",
+    "src/components/**/*.vue",
+    "src/pages/**/*.ts",
+    "src/pages/**/*.vue"
+  ]
+}

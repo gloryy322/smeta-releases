@@ -1,0 +1,2 @@
+import {catalog} from '../../src/seed.js';
+export function demo(){const quantities={0:15,1:2,3:2,4:1,5:1,6:10,7:10,8:1,9:6,10:2,11:10,14:1,16:29,17:1,18:1,19:1,20:1,21:4,22:1,23:1,24:1};return {id:'demo-golovino',title:'Дом в Головино',customer:'Роман',address:'Головино',status:'Черновик',note:'Стоимость работ может изменяться в зависимости от фактического объёма. Материалы в смету не включены.',lines:catalog.filter((_,i)=>quantities[i]).map(x=>({...x,id:'demo-'+x.id,qty:quantities[Number(x.id.slice(5))]})),updated:new Date().toISOString()};}

@@ -1,0 +1,9 @@
+dist/
+*.tar.gz
+android/build/
+android/assets/
+android/.signing/
+android/.adb/
+output/android/
+node_modules/
+tmp/npm-runtime/

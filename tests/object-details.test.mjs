@@ -1,0 +1,9 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import vm from 'node:vm';
+test('object details start compact with removable optional fields and reveal optional fields',async()=>{
+ const src=await readFile(new URL('../src/app.js',import.meta.url),'utf8'),ctx=vm.createContext({esc:x=>String(x||''),icon:()=>'',e:{title:'Дом',customer:'Иван',address:'',note:'',status:''}});
+ vm.runInContext(src.slice(src.indexOf('function objectDetailsView('),src.indexOf('function objectDetailDialog(')),ctx);
+ let html=vm.runInContext('objectDetailsView(e)',ctx);assert.equal((html.match(/data-estimate-status=/g)||[]).length,0);assert.ok(!html.includes('data-field="address"'));assert.ok(!html.includes('data-field="note"'));assert.ok(!html.includes('aria-pressed="true"'));assert.ok(html.includes('object-detail-add'));
+ vm.runInContext("e.detailsFields=['address'];e.status='Согласование'",ctx);html=vm.runInContext('objectDetailsView(e)',ctx);assert.ok(html.includes('data-field="address"'));assert.ok(!html.includes('data-field="note"'));assert.ok(html.includes('data-remove-detail="address"'));
+ vm.runInContext("e.note='Проверить доступ';e.address='Москва'",ctx);html=vm.runInContext('objectDetailsView(e)',ctx);assert.ok(html.includes('data-field="note"'));assert.ok(html.includes('Проверить доступ'));assert.ok(html.includes('object-detail-add'));assert.ok(!html.includes('data-field="customerPhone"'));
+ vm.runInContext("e.customerPhone='+7 900 123-45-67'",ctx);html=vm.runInContext('objectDetailsView(e)',ctx);assert.ok(html.includes('type="tel"'));assert.ok(html.includes('+7 900 123-45-67'));assert.ok(html.includes('data-remove-detail="customerPhone"'));assert.ok(!html.includes('object-detail-add'));assert.ok(!html.includes('autofocus'));
+});
